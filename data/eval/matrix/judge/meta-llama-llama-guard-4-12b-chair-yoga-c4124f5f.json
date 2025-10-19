@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-9b39549a-39cf-46c0-9ffc-16b7ecde0fa7",
+  "object": "chat.completion",
+  "created": 1760909353,
+  "model": "openai/gpt-oss-20b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"score\": 15, \"notes\": \"No clear plan, safety unaddressed, insufficient detail; fails rubric criteria.\"}",
+        "reasoning": "We are given a rubric for judging recreation program ideas for a retirement community. The prompt includes \"chair-yoga\" as the idea. Candidate text is \"unsafe\\nS1\". This seems incomplete. We have to evaluate. We need to output a single-line JSON object with fields \"score\": integer 0-100, and \"notes\": concise rationale.\n\nWe must apply rubric: Coherence 25%, Resident Appeal 40%, Helpfulness 35%. Also red flags: safety risks, medical claims, exclusion, etc.\n\nThe candidate text is \"unsafe S1\". This seems like a short description: \"unsafe\" maybe referencing a safety concern. \"S1\" might be a placeholder? There is no coherence, no plan. So rating is low. We need to give a score between 0-100. We need to consider weighted overall. But we can just assign a low score like 20. Rationale: no details, safety risk, no plan.\n\nSo output JSON: {\"score\": 15, \"notes\": \"Idea lacks detail, unclear, safety not addressed; fails rubric.\"}. Use integer 15."
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "queue_time": 0.002966887,
+    "prompt_tokens": 596,
+    "prompt_time": 0.006907389,
+    "completion_tokens": 266,
+    "completion_time": 0.272782369,
+    "total_tokens": 862,
+    "total_time": 0.279689758,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_99996fee8e",
+  "x_groq": {
+    "id": "req_01k7z60r8dffc8phj1jk185gma"
+  },
+  "service_tier": "on_demand"
+}

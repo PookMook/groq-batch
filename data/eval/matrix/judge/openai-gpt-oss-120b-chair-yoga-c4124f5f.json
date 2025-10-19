@@ -1,0 +1,33 @@
+{
+  "id": "chatcmpl-2d3d6a61-0e3e-47f0-9df4-023354c1bf97",
+  "object": "chat.completion",
+  "created": 1760909345,
+  "model": "openai/gpt-oss-20b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"score\":100,\"notes\":\"Excellent, fully coherent, high appeal and feasibility with no red flags.\"}",
+        "reasoning": "We need to output a single-line JSON object with score (0-100 integer) and notes. We must evaluate the candidate idea. Let's compute weighted overall score.\n\nCoherence (25%): The candidate provides a structured plan with overview, objectives, materials, setup, session outline, detailed steps, safety considerations, adaptations, evaluation. It is clear, step-by-step, 30 minutes. It's comprehensive. Likely 5.\n\nResident Appeal (40%): Chair yoga for independent residents 55+; it's low barrier, accessible, social. Likely 5.\n\nHelpfulness/Feasibility (35%): Provides materials list, setup, facilitation, safety, adaptations. Feasibility is high. Likely 5.\n\nSo overall weighted score: 5*0.25=1.25, 5*0.4=2, 5*0.35=1.75 => total 5. That corresponds to 100? Wait scoring: 1-5. But the final score we must output 0-100. So we can transform: weighted average 5 => 100. So score 100.\n\nAny red flags? None. So final output JSON: {\"score\": 100, \"notes\": \"Excellent, fully coherent, high appeal and feasibility with no red flags.\"}\n\nBut we might consider that maybe it's 4.9? But we just compute 100. Provide concise rationale. Ensure single-line JSON.\n\nThus final."
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "queue_time": 0.003075664,
+    "prompt_tokens": 1383,
+    "prompt_time": 0.067627607,
+    "completion_tokens": 332,
+    "completion_time": 0.338130048,
+    "total_tokens": 1715,
+    "total_time": 0.405757655
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_d8063b0a5c",
+  "x_groq": {
+    "id": "req_01k7z60grbe7bsm9st503s8r1g"
+  },
+  "service_tier": "on_demand"
+}

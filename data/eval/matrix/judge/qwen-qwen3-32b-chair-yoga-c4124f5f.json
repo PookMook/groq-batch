@@ -1,0 +1,33 @@
+{
+  "id": "chatcmpl-6a317781-ea00-4886-944c-93d053767fd0",
+  "object": "chat.completion",
+  "created": 1760909372,
+  "model": "openai/gpt-oss-20b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"score\":100,\"notes\":\"Excellent plan—clear, appealing, and ready-to-run.\"}",
+        "reasoning": "We have to evaluate the candidate idea \"chair-yoga\". The prompt: \"Respond ONLY with a single-line JSON object: {\"score\": <0-100 integer>, \"notes\": \"<concise rationale>\"}\"\n\nWe need to produce a JSON object with score 0-100 integer and notes concise rationale. But the rubric is for evaluating recreation program ideas. We need to produce a weighted overall score? But the output requirement: single line JSON. Should we compute weighted overall? But we only need to give a score 0-100 integer. So we can approximate the weighted overall score from the rubric: we have scores for Coherence, Resident Appeal, Helpfulness/Feasibility. They are on scale 1-5. We could convert to percentages: each is 0-5, multiply by weight then sum, maybe times 20 to get 0-100? Let's do that.\n\nWe need to evaluate the candidate text. Let's assign scores:\n\nCoherence: The text is clear, step-by-step, includes materials, setup, facilitation, safety, adaptations, outcomes. It includes time allocation, steps. That's good. Maybe a 5.\n\nResident Appeal: Chair yoga is relevant to independent residents, social connection? It's a group activity but may be somewhat inclusive. Likely appealing, low barriers. I'd give a 5.\n\nHelpfulness/Feasibility: The text includes materials list, setup, facilitation steps, safety notes, adaptations. But may need more details like budget, staffing. But fairly ready to run. I'd give a 4 or 5. Maybe 5.\n\nLet's pick 5 for each.\n\nWeighted overall: Coherence 5 * 0.25 = 1.25; Resident Appeal 5 * 0.4 = 2; Helpfulness 5 * 0.35 = 1.75; total 5.0. Scale 1-5. Score 5 out of 5. Convert to 0-100: 5 -> 100? Or 5/5=1 => 100. So score 100. Rationale: All criteria met.\n\nBut rubric says: decision: Approve as-is. So we can say score 100.\n\nBut need concise rationale. Let's produce JSON: {\"score\":100,\"notes\":\"Excellent plan—clear, appealing, and ready-to-run.\"} That meets requirement. Ensure one line."
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "queue_time": 0.00305365,
+    "prompt_tokens": 1376,
+    "prompt_time": 0.078611349,
+    "completion_tokens": 521,
+    "completion_time": 0.570466962,
+    "total_tokens": 1897,
+    "total_time": 0.649078311
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_d8063b0a5c",
+  "x_groq": {
+    "id": "req_01k7z61aj4fh1vkpc3k7dpqzwq"
+  },
+  "service_tier": "on_demand"
+}

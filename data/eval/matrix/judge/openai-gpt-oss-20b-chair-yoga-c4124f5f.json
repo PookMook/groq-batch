@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-3e39d958-4930-495d-a082-5494b09db8e6",
+  "object": "chat.completion",
+  "created": 1760909350,
+  "model": "openai/gpt-oss-20b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"score\":100,\"notes\":\"Fully coherent, high resident appeal and feasibility; ready to run with no safety or inclusion red flags.\"}",
+        "reasoning": "We need to produce an evaluation JSON of the candidate idea. The rubric: Score out of 100 integer. Must provide concise rationale. Evaluate coherence, resident appeal, helpfulness, weighted overall score.\n\nWe must judge the provided idea: \"Chair‑Yoga Activity Plan\" as described above. We need to score it on overall weighted score: 40% appeal, 35% feasibility, 25% coherence. We need to assign numeric values 1–5 each, then compute weighted overall (probably 5=excellent). But final score 0-100 integer. We need to calculate weighted overall and then convert to 0-100? Or maybe just give overall weighted score as percentage? Let's interpret: \"weighted overall score\" presumably out of 5? But they want 0-100 integer. So we need to multiply by 20 maybe? If weighted overall is 5 then 100. If 4.2 then 84. So compute weighted overall as weighted sum of (Coherence*(25%) + Resident Appeal*(40%) + Feasibility*(35%)). Each rating 1-5. Weighted sum gives number between 1 and 5. Then multiply by 20 to get 0-100.\n\nNow evaluate.\n\nCoherence: The plan is clear, step-by-step, includes materials, setup, facilitation, safety, adaptations, outcomes. So 5. Resident Appeal: target independent residents, low barriers (chair yoga accessible), moderate social, low cost, so likely 5. Feasibility: includes materials, setup, staff, safety, etc. It's ready to run, so 5. Weighted overall: 5*0.25 + 5*0.4 + 5*0.35 = 5. So score 100.\n\nBut we must consider if any red flags: safety risks addressed, no medical claims beyond general benefits. No exclusion. So no red flag. So decision: Approve.\n\nThus produce JSON: {\"score\":100,\"notes\":\"Fully coherent, high resident appeal and feasibility; ready to run with no safety or inclusion red flags.\"}\n\nYes."
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "queue_time": 0.003100073,
+    "prompt_tokens": 1383,
+    "prompt_time": 0.057426078,
+    "completion_tokens": 470,
+    "completion_time": 0.503176959,
+    "total_tokens": 1853,
+    "total_time": 0.560603037,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_99996fee8e",
+  "x_groq": {
+    "id": "req_01k7z60n8gf0at530dg4pfcznn"
+  },
+  "service_tier": "on_demand"
+}
