@@ -32,6 +32,7 @@ const commands: Record<string, CommandHandler> = {
           evalJudgeModel: cfg.evalJudgeModel,
           evalRubric: cfg.evalRubric,
           evalScoreMax: cfg.evalScoreMax,
+          evalTemperature: cfg.evalTemperature,
         },
         null,
         2

@@ -4,11 +4,6 @@ import { type AppConfig } from "../lib/config.ts";
 import { readManifest, writeManifest } from "../lib/manifest.ts";
 import { retrieveFile } from "../lib/groq.ts";
 
-async function readBlobAsText(blob: Blob): Promise<string> {
-  const buf = Buffer.from(await blob.arrayBuffer());
-  return buf.toString("utf8");
-}
-
 export async function runCollect(args: string[], cfg: AppConfig) {
   if (!cfg.apiKey)
     throw new Error("GROQ_API_KEY missing; set in .env or use --api-key");
@@ -35,11 +30,10 @@ export async function runCollect(args: string[], cfg: AppConfig) {
       const batchDir = join(outputsDir, part.batch_id);
       if (!existsSync(batchDir)) mkdirSync(batchDir, { recursive: true });
 
-      const blob = await retrieveFile({
+      const text = await retrieveFile({
         apiKey: cfg.apiKey,
         fileId: part.output_file_id,
       });
-      const text = await readBlobAsText(blob);
       const lines = text.split("\n").filter(Boolean);
       for (const line of lines) {
         try {

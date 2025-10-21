@@ -97,7 +97,7 @@ Example line (single JSONL line):
       { "role": "user", "content": "<rendered prompt text>" }
     ],
     "temperature": 0.7,
-    "max_tokens": 1024
+    "max_tokens": 1024 * 8
   }
 }
 ```
@@ -152,7 +152,7 @@ Command surface (repo-local):
 
 - `groq-batch init` — create folders and `.env.example`
 - `groq-batch keys` — print effective config; verify `GROQ_API_KEY`
-- `groq-batch test --prompts path --models m1,m2 --max-tokens 1024 --temperature 0.7` — synchronous experiments; supports `--models` or env `TEST_MODELS`
+- `groq-batch test --prompts path --models m1,m2 --max-tokens 1024 * 8 --temperature 0.7` — synchronous experiments; supports `--models` or env `TEST_MODELS`
 - `groq-batch generate --namespace 2025-10-26-senior-retirement-activity --input path/to.json --template path/to.tmpl` — user script typically imports a helper to stage JSONL; this command is a thin wrapper (optional)
 - `groq-batch send --namespace ... [--window 24h] [--chunk-size 500] [--estimate-only]` — split JSONL into parts, estimate cost, display prompt, submit if confirmed, write `manifest.json`
 - `groq-batch status --namespace ...` — show per-part statuses (supports multi-batch query per docs)

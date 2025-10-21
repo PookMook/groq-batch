@@ -30,9 +30,11 @@ mkdir -p data/preprocessing data/payloads data/eval hooks
 - `BATCH_WINDOW` (default `24h`) — allowed range 24h–7d
 - `BATCH_CHUNK_SIZE` (default `500`) — requests per JSONL file / batch part
 - `TEST_MODELS` — comma-separated models for sync tests (e.g., `llama-3.3-70b-versatile,llama-3.1-8b-instant`)
+- `GENERATE_MODEL` — model for generation tasks (falls back to `MODEL` or `CHAT_MODEL` if not set)
 - `EVAL_JUDGE_MODEL` — model used as LLM-judge
-- `EVAL_RUBRIC` — freeform rubric text (quoted)
+- `EVAL_RUBRIC` — freeform rubric text (quoted). See `docs/llm/rubric-template.md` for a recommended template.
 - `EVAL_SCORE_MAX` — default `100`
+- `EVAL_TEMPERATURE` — default `0.7`
 
 You can override the API key per command with `--api-key`.
 
@@ -64,7 +66,7 @@ Notes:
 
 - `groq-batch init` — scaffold folders and `.env.example`
 - `groq-batch keys` — print effective config and validate credentials
-- `groq-batch test [--models m1,m2] [--namespace name] [--no-judge-raw]` — small sync tests, LLM-judge scoring; prompts live in `src/user/test.ts`. With `--no-judge-raw`, raw evaluator JSON is not saved under `data/eval/{ns}/judge/` and not linked in the report.
+- `groq-batch test [--models m1,m2] [--namespace name] [--no-judge-raw]` — small sync tests, LLM-judge scoring; prompts generated from `src/user/generate.ts` (activity plans for retirement communities). With `--no-judge-raw`, raw evaluator JSON is not saved under `data/eval/{ns}/judge/` and not linked in the report.
 - `groq-batch generate --namespace 2025-10-26-senior-retirement-activity --input vars.json` — stage JSONL (or call helper from your own script)
 - `groq-batch send --namespace ... [--window 24h] [--chunk-size 500]` — estimate cost, confirm, submit, update manifest
 - `groq-batch status --namespace ...` — show per-part statuses
@@ -100,6 +102,7 @@ All commands are repo-local. Add `--json` for machine-readable output and `--ver
 5. Evaluate (optional)
 
 - Run `test` to try prompt/model combinations and score them with an LLM-judge. Edit prompts in `src/user/test.ts`.
+- Set `EVAL_RUBRIC` to a clear rubric; see `docs/llm/rubric-template.md` for a ready-to-use template. Scores are 0–100 via weighted 0–10 criteria.
 - A leaderboard markdown is written to `data/eval/{batch_namespace}/...` with raw responses and the judge’s notes.
 
 ### Notes

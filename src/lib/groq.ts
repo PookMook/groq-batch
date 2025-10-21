@@ -65,7 +65,7 @@ export async function listBatches(opts: {
 export async function retrieveFile(opts: {
   apiKey: string;
   fileId: string;
-}): Promise<Blob> {
+}): Promise<string> {
   const res = await fetch(
     `https://api.groq.com/openai/v1/files/${opts.fileId}/content`,
     {
@@ -74,7 +74,9 @@ export async function retrieveFile(opts: {
   );
   if (!res.ok)
     throw new Error(`retrieveFile failed: ${res.status} ${await res.text()}`);
-  return res.blob();
+  // Return text content to avoid depending on DOM Blob types in Node/Bun typings
+  const ab = await res.arrayBuffer();
+  return Buffer.from(ab).toString("utf8");
 }
 
 export async function chatCompletions(opts: {
@@ -83,6 +85,12 @@ export async function chatCompletions(opts: {
   messages: Array<{ role: string; content: string }>;
   temperature?: number;
   max_tokens?: number;
+  // When provided, enables JSON mode in compatible models
+  response_format?: { type: "json_object" } | { type: "text" };
+  // If false, do not merge reasoning with content (use content only)
+  combineReasoning?: boolean;
+  // Optional deterministic seed if the backend supports it
+  seed?: number;
 }): Promise<{ content: string; raw: any }> {
   const { default: Groq } = await import("groq-sdk");
   const groq = new (Groq as any)({ apiKey: opts.apiKey });
@@ -91,6 +99,8 @@ export async function chatCompletions(opts: {
     messages: opts.messages,
     temperature: opts.temperature ?? 0.7,
     max_tokens: opts.max_tokens ?? 512,
+    response_format: opts.response_format,
+    seed: opts.seed,
     stream: false,
   });
   const message = resp?.choices?.[0]?.message;
@@ -98,6 +108,11 @@ export async function chatCompletions(opts: {
   const content = message?.content ?? "";
   const reasoning = message?.reasoning ?? "";
   // Combine reasoning and content; some models only populate one field
-  const fullResponse = reasoning ? `${reasoning}${content}` : content;
+  const fullResponse =
+    opts.combineReasoning === false
+      ? content
+      : reasoning
+      ? `${reasoning}${content}`
+      : content;
   return { content: fullResponse, raw: resp };
 }

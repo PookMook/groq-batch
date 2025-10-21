@@ -8,9 +8,11 @@ Purpose: Provide a concise, machine-friendly outline of how to structure data an
 - `BATCH_WINDOW` — default `24h`
 - `BATCH_CHUNK_SIZE` — default `500`
 - `TEST_MODELS` — CSV of models for sync testing
+- `GENERATE_MODEL` — model for generation tasks (falls back to `MODEL` or `CHAT_MODEL` if not set)
 - `EVAL_JUDGE_MODEL` — judge model id
 - `EVAL_RUBRIC` — rubric text
 - `EVAL_SCORE_MAX` — default `100`
+- `EVAL_TEMPERATURE` — default `0.7`
 
 Override API key per run with `--api-key`.
 
@@ -80,7 +82,12 @@ Each line is a JSON object with the required fields:
 
 - `groq-batch init`
 - `groq-batch keys`
-- `groq-batch test [--models m1,m2] [--namespace name] [--no-judge-raw]` (edit prompts in `src/user/test.ts`). With `--no-judge-raw`, raw evaluator JSON is not saved under `data/eval/{ns}/judge/` and not linked in the report.
+- `groq-batch test [--models m1,m2] [--namespace name] [--no-judge-raw]` (prompts generated from `src/user/generate.ts` for activity plans). With `--no-judge-raw`, raw evaluator JSON is not saved under `data/eval/{ns}/judge/` and not linked in the report.
+
+### Evaluator Rubric
+
+For stable scoring, set `EVAL_RUBRIC` to a clear, compact rubric. See `docs/llm/rubric-template.md` for a recommended template designed for 0–10 weighted scoring and a 0–100 final integer.
+
 - `groq-batch generate --namespace {ns} --input vars.json`
 - `groq-batch send --namespace {ns} [--window 24h] [--chunk-size 500]`
 - `groq-batch status --namespace {ns}`

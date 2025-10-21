@@ -24,51 +24,47 @@ export async function runGenerate(args: string[], cfg: AppConfig) {
   let requests: any[] = [];
 
   if (sample) {
-    // Retirement community sample: a few programs with variables encoded in custom_id
-    const programs = generate();
-    const models = cfg.testModels.length
-      ? cfg.testModels
-      : ["llama-3.1-8b-instant"];
-    for (let i = 0; i < programs.length; i++) {
-      for (const model of models) {
-        const p = programs[i];
-        const key = `${p.topic.replace(/\s+/g, "_")}|${p.duration}|${
-          p.level
-        }|${p.wellness.join("+")}|${model}`;
-        const prompt =
-          `Design a detailed, step-by-step recreation program plan for a retirement community.\n` +
-          `Program: ${p.topic}\nDuration: ${p.duration}\nLevel of care: ${
-            p.level
-          }\nDimensions of wellness: ${p.wellness.join(", ")}\n` +
-          `Audience: recreation staff; write as a clear recipe with materials, setup, facilitation steps, safety notes, adaptations for abilities, and measurable outcomes.`;
-        requests.push({
-          custom_id: key,
-          method: "POST",
-          url: "/v1/chat/completions",
-          body: {
-            model,
-            messages: [
-              {
-                role: "system",
-                content:
-                  "You are a helpful assistant that writes precise, structured activity plans.",
-              },
-              { role: "user", content: prompt },
-            ],
-            temperature: 0.7,
-            max_tokens: 900,
-          },
-        });
-      }
+    const model = cfg.generationModel || "llama-3.1-8b-instant";
+    const prompts = generate();
+    for (let i = 0; i < prompts.length; i++) {
+      const p = prompts[i];
+      const key = `${p.name}|${model}`;
+      requests.push({
+        custom_id: key,
+        method: "POST",
+        url: "/v1/chat/completions",
+        body: {
+          model,
+          messages: [
+            { role: "system", content: p.system },
+            { role: "user", content: p.user },
+          ],
+          temperature: 0.7,
+          max_tokens: 1000,
+          response_format: { type: "json_object" },
+        },
+      });
     }
   } else {
     const inputIdx = args.indexOf("--input");
     if (inputIdx < 0)
       throw new Error("--input path/to.json required when not using --sample");
     const inputPath = args[inputIdx + 1];
+    if (!inputPath)
+      throw new Error("--input path/to.json requires a file path argument");
     const arr = JSON.parse(readFileSync(inputPath, "utf8"));
     if (!Array.isArray(arr)) throw new Error("--input must be a JSON array");
-    requests = arr;
+    // Merge response_format into input requests if missing
+    requests = arr.map((r) => {
+      try {
+        if (r && r.body && !r.body.response_format) {
+          r.body.response_format = { type: "json_object" };
+        }
+      } catch (_) {
+        // leave as-is if structure unexpected
+      }
+      return r;
+    });
   }
 
   const outPath = join(nsDir(ns), "payload-1.jsonl");
